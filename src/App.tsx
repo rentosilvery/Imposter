@@ -1,7 +1,16 @@
 import { useEffect, useState } from 'react'
 import { MAX_PLAYERS, MIN_PLAYERS, clampPlayers, close, newRound, open, pickWord, reveal, type Round } from './engine'
+import { needsHomeScreenLaunch, useOffline } from './offline'
 import { load, save } from './storage'
 import { WORDS } from './words'
+
+const OFFLINE_TEXT = {
+  saving: 'Saving for offline play…',
+  ready: needsHomeScreenLaunch
+    ? 'Ready offline in Safari. If you add it to your Home Screen, open it there once while online.'
+    : 'Ready to play offline',
+  failed: 'Offline play needs Safari or Chrome',
+}
 
 /** Main button. Briefly ignores taps when it appears, so a double tap can't open the next player's word. */
 function Action({ label, onClick }: { label: string; onClick: () => void }) {
@@ -20,6 +29,7 @@ function Action({ label, onClick }: { label: string; onClick: () => void }) {
 export default function App() {
   const [state, setState] = useState(load)
   const { players, round } = state
+  const offline = useOffline()
 
   useEffect(() => save(state), [state])
 
@@ -47,6 +57,7 @@ export default function App() {
           </div>
           <p className="note">Everyone sees the same word, except one imposter. Take turns giving a clue, then vote.</p>
         </div>
+        <p className="offline" role="status">{OFFLINE_TEXT[offline]}</p>
         <Action label="Start" onClick={start} />
       </main>
     )

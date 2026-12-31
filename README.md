@@ -8,7 +8,10 @@ randomly chosen imposter. Live at https://rentosilvery.github.io/Imposter/
 3. Take turns giving a clue, vote, then reveal the imposter.
 
 Words don't repeat until all of them have been used. On a phone, use **Add to Home Screen** to
-install it; it works offline.
+install it.
+
+**Offline:** open the game once while online and wait for **Ready to play offline** on the start
+screen. On iPhone, do this in the Home Screen app itself: iOS stores it separately from Safari.
 
 ## Development
 
