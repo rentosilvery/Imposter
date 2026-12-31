@@ -3,9 +3,9 @@ import { clampPlayers, close, newRound, open, pickWord, playerName, reveal, secu
 import { WORDS } from './words'
 
 describe('words', () => {
-  it('are one or two words, with no duplicates', () => {
+  it('are single words, with no duplicates', () => {
     expect(WORDS.length).toBeGreaterThanOrEqual(500)
-    for (const w of WORDS) expect(w).toMatch(/^\S+( \S+)?$/)
+    for (const w of WORDS) expect(w).toMatch(/^\S+$/)
     const lower = WORDS.map((w) => w.toLowerCase())
     expect(lower.filter((w, i) => lower.indexOf(w) !== i)).toEqual([])
   })

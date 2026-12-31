@@ -24,7 +24,7 @@ npm test
 npm run build
 ```
 
-- `src/words.ts`: the word list (one or two words each)
+- `src/words.ts`: the word list (single words)
 - `src/engine.ts`: game rules
 - `src/App.tsx`: screens
 
