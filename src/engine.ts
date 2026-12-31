@@ -28,6 +28,9 @@ export const secureRandom: Random = (max) => {
 
 export const clampPlayers = (n: number) => Math.min(MAX_PLAYERS, Math.max(MIN_PLAYERS, Math.round(n)))
 
+/** A blank or missing name falls back to the player's number. */
+export const playerName = (names: string[], i: number) => names[i]?.trim() || `Player ${i + 1}`
+
 /** Picks a word not in `used`. Once every word is used, starts over, avoiding only the latest one. */
 export function pickWord(words: string[], used: string[], random: Random = secureRandom) {
   let seen = used

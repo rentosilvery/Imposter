@@ -71,17 +71,37 @@ header button { padding: 10px 0; }
 .big { font: 800 clamp(40px, 14.5vw, 72px)/1.05 var(--display); max-width: 100%; overflow-wrap: break-word; }
 .note { color: var(--cream-2); max-width: 32ch; margin-top: 12px; }
 
-.stepper { display: flex; align-items: center; gap: 20px; }
+.setup { flex: 1; min-height: 0; overflow-y: auto; margin: 16px -20px 14px; padding: 0 20px; }
+.stepper { display: flex; align-items: center; gap: 12px; }
+.stepper .label { margin-right: auto; }
 .stepper button {
-  width: 68px;
-  height: 68px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   background: var(--surface);
-  font-size: 32px;
+  font-size: 28px;
   line-height: 1;
 }
 .stepper button:disabled { opacity: 0.35; cursor: default; }
-.count { font: 800 110px/1 var(--display); width: 120px; font-variant-numeric: tabular-nums; }
+.count { font: 800 48px/1 var(--display); width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
+
+.names { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.names li { display: flex; background: var(--surface); border-radius: 14px; }
+.names input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 16px;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 14px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.names input::placeholder { color: var(--cream-2); opacity: 1; }
+.names button { width: 52px; font-size: 24px; color: var(--cream-2); }
 
 .action {
   min-height: 64px;

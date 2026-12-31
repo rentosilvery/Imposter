@@ -3,7 +3,7 @@
 A pass-the-phone party game for 3 to 20 players. Everyone sees the same secret word except one
 randomly chosen imposter. Live at https://rentosilvery.github.io/Imposter/
 
-1. Choose the number of players and press **Start**.
+1. Choose the number of players, type their names if you like (they're remembered), and press **Start**.
 2. Each player opens their word, hides it, and passes the phone on.
 3. Take turns giving a clue, vote, then reveal the imposter.
 

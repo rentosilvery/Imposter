@@ -2,6 +2,8 @@ import type { Round } from './engine'
 
 export interface Saved {
   players: number
+  /** By player position. May be shorter or longer than `players`; blank means unnamed. */
+  names: string[]
   used: string[]
   round: Round | null
 }
@@ -9,7 +11,7 @@ export interface Saved {
 const KEY = 'imposter.v1'
 
 export function load(): Saved {
-  const fresh: Saved = { players: 5, used: [], round: null }
+  const fresh: Saved = { players: 5, names: [], used: [], round: null }
   try {
     const saved: Saved = { ...fresh, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }
     // Never reopen the app with someone's word on screen.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clampPlayers, close, newRound, open, pickWord, reveal, secureRandom } from './engine'
+import { clampPlayers, close, newRound, open, pickWord, playerName, reveal, secureRandom } from './engine'
 import { WORDS } from './words'
 
 describe('words', () => {
@@ -52,6 +52,11 @@ describe('round', () => {
     const counts = [0, 0, 0, 0, 0]
     for (let i = 0; i < 10000; i++) counts[newRound(5, 'x', secureRandom).imposter]++
     for (const c of counts) expect(Math.abs(c - 2000)).toBeLessThan(300)
+  })
+
+  it('uses the player number when a name is blank', () => {
+    const names = [' Anna ', '  ']
+    expect([0, 1, 2].map((i) => playerName(names, i))).toEqual(['Anna', 'Player 2', 'Player 3'])
   })
 
   it('keeps the player count in range', () => {
